@@ -1,0 +1,29 @@
+#ifndef AT_COMMANDS_H
+#define AT_COMMANDS_H
+
+#include "../config.h"
+
+#define AT_SYS_RESET     "AT+QRST"
+#define AT_SYS_PING      "AT"
+#define AT_SYS_ECHO_OFF  "AT+QECHO=0"
+#define AT_SYS_URC_ON    "AT+QURCCFG=1"
+
+#define AT_BLE_INIT      "AT+QBLEINIT=2"
+#define AT_BLE_NAME      "AT+QBLENAME="       BLE_NAME
+#define AT_BLE_SRV       "AT+QBLEGATTSSRV="   BLE_SRV_UUID
+#define AT_BLE_CHAR      "AT+QBLEGATTSCHAR="  BLE_CHAR_UUID
+#define AT_BLE_CHAR2     "AT+QBLEGATTSCHAR="  BLE_CHAR2_UUID
+#define AT_BLE_ADVPARAM  "AT+QBLEADVPARAM="   BLE_ADV_PARAM
+#define AT_BLE_ADVSTART  "AT+QBLEADVSTART"
+
+#define AT_WIFI_STOP     "AT+QSTASTOP"
+#define AT_WIFI_SCAN     "AT+QWSCAN"
+#define AT_WIFI_CONNECT  "AT+QSTAAPINFO=" WIFI_SSID "," WIFI_PASS
+
+#define AT_TCP_CLOSE     "AT+QICLOSE=" TCP_SOCK ",1"
+#define AT_TCP_OPEN      "AT+QIOPEN="  TCP_SOCK ",\"TCP\",\"" TCP_HOST "\"," TCP_PORT ",0,1"
+
+#define AT_T_DEFAULT   1000u
+#define AT_T_SCAN      5000u
+
+#endif
