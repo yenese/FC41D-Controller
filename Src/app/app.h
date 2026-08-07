@@ -1,14 +1,14 @@
 #ifndef APP_H
 #define APP_H
 
-#include "../mediator/fc41d.h"
+#include "../api/api.h"
 
-void appInit(fc41d_t *fc);
 
-void appTask(fc41d_t *fc);
+void fc41d_app_init(void);
+void fc41d_app_1_ms_timer(void);
+void fc41d_app_polling(void);
 
-bool appSend(fc41d_t *fc, const char *data, uint16_t len);
-
-void appTick(void);
+void fc41d_app_rx_byte(unsigned char byte);
+void fc41d_app_console_write(const unsigned char *data, uint16_t length);
 
 #endif
